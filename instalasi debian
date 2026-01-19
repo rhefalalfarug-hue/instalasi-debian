@@ -1,0 +1,53 @@
+1. Metode Otomatis (Panel VPS)
+
+Jika Anda menggunakan layanan seperti DigitalOcean, Linode, Vultr, atau penyedia lokal:
+
+Masuk ke Dashboard penyedia VPS Anda.
+
+Pilih menu Reinstall atau Deploy New Server.
+
+Pilih Debian (disarankan versi terbaru, misalnya Debian 12 "Bookworm").
+
+Pilih lokasi server dan kapasitas (RAM/CPU).
+
+Masukkan SSH Key atau Root Password.
+
+Klik Deploy/Install. Dalam 1-2 menit, VPS siap digunakan.
+
+2. Langkah Awal Setelah Instalasi (Penting!)
+
+Setelah sistem terpasang, Anda harus melakukan konfigurasi dasar agar server aman dan siap digunakan. Akses server Anda menggunakan terminal (SSH):
+
+ssh root@ip-server-anda
+
+A. Update Repositori
+
+Pastikan semua daftar paket adalah yang terbaru:
+
+Bash
+apt update && apt upgrade -y
+B. Membuat User Baru (Keamanan)
+
+Sangat tidak disarankan menggunakan user root untuk aktivitas sehari-hari. Buat user baru dengan akses sudo:
+
+Bash
+# Tambah user baru (ganti 'namauser' sesuai keinginan)
+adduser namauser
+
+# Berikan hak akses admin (sudo)
+apt install sudo
+usermod -aG sudo namauser
+C. Mengatur Timezone
+
+Agar waktu di log server sesuai dengan lokasi Anda:
+
+Bash
+dpkg-reconfigure tzdata
+3. Mengapa Debian Populer untuk VPS?
+
+Debian adalah salah satu OS paling favorit untuk server karena:
+
+Stabilitas: Debian dikenal sangat jarang mengalami crash.
+
+Keamanan: Tim keamanan Debian sangat cepat dalam merilis patch.
+
